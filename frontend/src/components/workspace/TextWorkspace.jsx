@@ -21,6 +21,7 @@ export default function TextWorkspace() {
   const [syncStatus, setSyncStatus] = useState("Synced");
   const [copiedId, setCopiedId] = useState(null);
   const [isPreviewMode, setIsPreviewMode] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState(null);
 
   const [maximizedImgUrl, setMaximizedImgUrl] = useState(null);
   const [zoomScale, setZoomScale] = useState(1);
@@ -130,12 +131,18 @@ export default function TextWorkspace() {
     }, 800);
   };
 
-  const handleDelete = async (id, e) => {
+  const requestDelete = (id, e) => {
     e.stopPropagation();
+    const block = blocks.find((b) => b._id === id);
+    setDeleteConfirm({ id, name: block?.title || "Untitled Block" });
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteConfirm) return;
     try {
-      await API.delete(`/notes/${id}`);
-      setBlocks(blocks.filter((b) => b._id !== id));
-      if (activeBlock?._id === id) {
+      await API.delete(`/notes/${deleteConfirm.id}`);
+      setBlocks(blocks.filter((b) => b._id !== deleteConfirm.id));
+      if (activeBlock?._id === deleteConfirm.id) {
         const url = new URL(window.location.href);
         url.searchParams.delete("note");
         window.history.replaceState({}, "", url);
@@ -144,6 +151,11 @@ export default function TextWorkspace() {
     } catch (err) {
       console.error("❌ TEXT BLOCK DELETE ERROR:", err.message);
     }
+    setDeleteConfirm(null);
+  };
+
+  const cancelDelete = () => {
+    setDeleteConfirm(null);
   };
 
   const handleCopy = (txt, id, e) => {
@@ -250,7 +262,7 @@ export default function TextWorkspace() {
               </div>
             </div>
             <button
-              onClick={(e) => handleDelete(b._id, e)}
+              onClick={(e) => requestDelete(b._id, e)}
               className="p-2 text-text-muted hover:text-red-400 rounded-lg transition-opacity md:opacity-0 group-hover:opacity-100 opacity-100 cursor-pointer shrink-0"
             >
               <Trash2 className="w-4 h-4" />
@@ -401,6 +413,34 @@ export default function TextWorkspace() {
                 else setZoomScale(2);
               }}
             />
+          </div>
+        </div>
+      )}
+      {deleteConfirm && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="bg-bg-card border border-white/[0.06] rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-5">
+            <div className="space-y-2">
+              <h3 className="text-base font-semibold text-text-bright">Delete Block</h3>
+              <p className="text-sm text-text-muted leading-relaxed">
+                Are you sure you want to delete{" "}
+                <span className="text-text-bright font-medium">"{deleteConfirm.name}"</span>?
+                This action cannot be undone.
+              </p>
+            </div>
+            <div className="flex items-center justify-end gap-3">
+              <button
+                onClick={cancelDelete}
+                className="px-4 py-2 text-xs font-medium text-text-muted bg-bg-surface border border-white/[0.06] rounded-xl hover:bg-bg-base hover:text-text-bright transition-all cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmDelete}
+                className="px-4 py-2 text-xs font-semibold text-white bg-red-500/80 border border-red-500/30 rounded-xl hover:bg-red-500 transition-all cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
           </div>
         </div>
       )}
