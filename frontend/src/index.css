@@ -111,16 +111,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .empty-state p { margin: 7px 0 0; color: #89948a; font-size: 11px; line-height: 1.65; }
 .workspace-view, .files-view { padding-bottom: 22px; }
 .note-card { display: flex; min-height: 145px; flex-direction: column; padding: 12px 14px 10px; }
-.note-card-top { display: flex; align-items: center; justify-content: space-between; }
-.note-card-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.note-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.note-card-heading { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
 .note-type-icon { display: grid; width: 34px; height: 34px; place-items: center; color: #bedca7; border: 1px solid rgba(197, 229, 173, .12); border-radius: 10px; background: rgba(197, 229, 173, .075); }
+.note-card-text { min-width: 0; padding-top: 2px; }
 .note-card-title { overflow: hidden; margin: 0; color: #e8ece4; font-size: 13px; font-weight: 600; letter-spacing: -.15px; text-overflow: ellipsis; white-space: nowrap; }
+.note-card-text p { display: -webkit-box; overflow: hidden; margin: 6px 0 0; color: #8b968c; font-size: 10px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: pre-wrap; }
 .note-delete { display: grid; width: 29px; height: 29px; place-items: center; color: #78847a; border: 1px solid transparent; border-radius: 8px; background: transparent; cursor: pointer; opacity: .48; transition: color .18s, opacity .18s, background .18s; }
 .note-card:hover .note-delete, .file-card:hover .note-delete { opacity: 1; }
 .note-delete:hover { color: #efaaa0; background: rgba(237, 134, 114, .08); }
-.note-card-copy { min-width: 0; margin: 9px 0 8px 44px; }
-.note-card-copy h2, .file-card-copy h2 { overflow: hidden; margin: 0; color: #e8ece4; font-size: 13px; font-weight: 600; letter-spacing: -.15px; text-overflow: ellipsis; white-space: nowrap; }
-.note-card-copy p { display: -webkit-box; overflow: hidden; min-height: 32px; margin: 7px 0 0; color: #8b968c; font-size: 10px; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: pre-wrap; }
+.file-card-copy h2 { overflow: hidden; margin: 0; color: #e8ece4; font-size: 13px; font-weight: 600; letter-spacing: -.15px; text-overflow: ellipsis; white-space: nowrap; }
 .note-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; color: #738076; border-top: 1px solid rgba(236, 242, 228, .06); font-size: 9px; }
 .note-card-bottom span { display: flex; align-items: center; gap: 6px; }
 .note-open { color: #879587; transition: color .18s, transform .18s; }

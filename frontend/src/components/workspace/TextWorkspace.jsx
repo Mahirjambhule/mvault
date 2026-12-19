@@ -260,12 +260,12 @@ export default function TextWorkspace() {
             <div className="note-card-top">
               <div className="note-card-heading">
                 <span className="note-type-icon"><FileText size={17} strokeWidth={1.7} /></span>
-                <h2 className="note-card-title">{b.title || "Untitled note"}</h2>
+                <div className="note-card-text">
+                  <h2 className="note-card-title">{b.title || "Untitled note"}</h2>
+                  <p>{b.content?.trim() || "A fresh page, ready when you are."}</p>
+                </div>
               </div>
               <button onClick={(e) => requestDelete(b._id, e)} aria-label={`Delete ${b.title || "Untitled note"}`} className="note-delete"><Trash2 size={14} /></button>
-            </div>
-            <div className="note-card-copy">
-              <p>{b.content?.trim() || "A fresh page, ready when you are."}</p>
             </div>
             <div className="note-card-bottom"><span><Clock3 size={12} /> In your workspace</span><ArrowUpRight className="note-open" size={15} /></div>
           </div>
