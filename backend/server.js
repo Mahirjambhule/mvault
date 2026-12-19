@@ -23,6 +23,8 @@ app.use(
       "https://mvault-nine.vercel.app",
       "http://localhost:5173",
       "http://localhost:3000",
+      "http://127.0.0.1:5173",
+      "http://127.0.0.1:3000",
     ],
     credentials: true,
     exposedHeaders: ["Content-Disposition"],
@@ -49,4 +51,7 @@ mongoose.connect(process.env.MONGO_URI).then(() => {
   app.listen(PORT, () =>
     console.log(`🚀 Server running cleanly on port ${PORT}`),
   );
+}).catch((error) => {
+  console.error("MongoDB connection failed; API server was not started.", error.message);
+  process.exit(1);
 });

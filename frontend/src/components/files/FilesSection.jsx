@@ -9,6 +9,11 @@ import {
   X,
   ZoomIn,
   ZoomOut,
+  Plus,
+  HardDrive,
+  ArrowUpRight,
+  FileImage,
+  FileVideo,
 } from "lucide-react";
 import API from "../../api";
 
@@ -153,12 +158,18 @@ export default function FilesSection() {
     );
   };
 
+  const totalSize = files.reduce((sum, file) => sum + (file.size || 0), 0);
+  const formatSize = (bytes) => bytes >= 1024 * 1024 * 1024
+    ? `${(bytes / 1024 / 1024 / 1024).toFixed(1)} GB`
+    : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+
   return (
-    <div className="space-y-6 pb-12">
-      <div className="flex justify-between items-center gap-4">
-        <span className="text-xs font-mono text-text-muted">
-          // Elements: {files.length}
-        </span>
+    <div className="files-view">
+      <div className="page-heading">
+        <div>
+          <h1 className="page-title">Your vault</h1>
+          <div className="page-count"><strong>{files.length}</strong> {files.length === 1 ? "item" : "items"}<span style={{ margin: "0 2px", opacity: .5 }}>·</span>{formatSize(totalSize)} stored</div>
+        </div>
         <input
           type="file"
           ref={fileInputRef}
@@ -169,47 +180,40 @@ export default function FilesSection() {
         />
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="px-5 py-3 bg-accent-primary text-bg-base text-xs font-semibold rounded-xl hover:bg-opacity-90 transition-all cursor-pointer"
+          className="primary-action"
+          disabled={uploading}
         >
-          {uploading ? "Uploading..." : "+ Upload Files"}
+          {uploading ? <><span className="upload-spinner" /> Uploading…</> : <><Plus size={15} strokeWidth={2.3} /> Add files</>}
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {files.length === 0 ? (
+        <div className="empty-state">
+          <div className="empty-state-inner">
+            <span className="empty-icon"><HardDrive size={20} strokeWidth={1.7} /></span>
+            <h3>Your vault is ready</h3>
+            <p>Bring your photos and documents together. Your files stay private and easy to find.</p>
+            <button onClick={() => fileInputRef.current?.click()} className="secondary-action" style={{ marginTop: 18 }}><Plus size={14} /> Add your first files</button>
+          </div>
+        </div>
+      ) : (
+      <div className="card-grid">
         {files.map((f) => (
           <div
             key={f._id}
             onClick={() => handleOpenPreview(f)}
-            className="p-6 bg-bg-card/40 border border-white/[0.03] rounded-2xl flex items-center justify-between group hover:bg-bg-card transition-all duration-300 min-h-[95px] cursor-pointer hover:border-accent-primary/20"
+            className="premium-card file-card group cursor-pointer"
           >
-            <div className="flex items-center gap-4 min-w-0">
-              <div className="w-12 h-12 rounded-xl bg-bg-base flex items-center justify-center text-text-muted shrink-0">
-                {f.fileType === "photos" ? (
-                  <Image className="w-5 h-5" />
-                ) : f.fileType === "videos" ? (
-                  <Film className="w-5 h-5" />
-                ) : (
-                  <FileText className="w-5 h-5" />
-                )}
-              </div>
-              <div className="min-w-0 space-y-1">
-                <p className="text-sm font-medium text-text-bright truncate">
-                  {f.name}
-                </p>
-                <p className="text-xs text-text-muted/50">
-                  {f.size ? (f.size / 1024 / 1024).toFixed(2) : "0.00"} MB
-                </p>
-              </div>
+            <div className={`file-art file-art-${f.fileType}`}>
+              {f.fileType === "photos" ? <FileImage size={23} strokeWidth={1.5} /> : f.fileType === "videos" ? <FileVideo size={23} strokeWidth={1.5} /> : <FileText size={23} strokeWidth={1.5} />}
+              <span className="file-art-fold" />
             </div>
-            <button
-              onClick={(e) => requestDelete(f._id, e)}
-              className="p-2 text-text-muted hover:text-red-400 rounded-lg transition-opacity md:opacity-0 group-hover:opacity-100 opacity-100 cursor-pointer shrink-0"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
+            <div className="file-card-copy"><span className="file-kind">{f.fileType === "photos" ? "IMAGE" : f.fileType === "videos" ? "VIDEO" : "DOCUMENT"}</span><h2 title={f.name}>{f.name}</h2><p>{formatSize(f.size || 0)}</p></div>
+            <div className="file-card-actions"><button onClick={(e) => requestDelete(f._id, e)} aria-label={`Delete ${f.name}`} className="note-delete"><Trash2 size={14} /></button><ArrowUpRight className="note-open" size={15} /></div>
           </div>
         ))}
       </div>
+      )}
 
       {previewFile && (
         <div

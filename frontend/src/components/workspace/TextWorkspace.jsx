@@ -9,6 +9,9 @@ import {
   FileText,
   Eye,
   Code,
+  Plus,
+  ArrowUpRight,
+  Clock3,
 } from "lucide-react";
 import { marked } from "marked";
 import API from "../../api";
@@ -228,48 +231,45 @@ export default function TextWorkspace() {
   };
 
   return (
-    <div className="space-y-6 pb-16">
-      <div className="flex justify-between items-center">
-        <span className="text-xs font-mono text-text-muted">
-          // Workspace Nodes: {blocks.length}
-        </span>
-        <button
-          onClick={handleCreateBlock}
-          className="px-5 py-3 bg-bg-surface border border-white/[0.04] text-accent-primary text-xs font-medium rounded-xl cursor-pointer hover:bg-bg-hover transition-all"
-        >
-          + Create Block
-        </button>
+    <div className="workspace-view">
+      <div className="page-heading">
+        <div>
+          <h1 className="page-title">Your workspace</h1>
+          <div className="page-count"><strong>{blocks.length}</strong> {blocks.length === 1 ? "note" : "notes"} in your workspace</div>
+        </div>
+        <button onClick={handleCreateBlock} className="primary-action"><Plus size={15} strokeWidth={2.3} /> New note</button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {blocks.length === 0 ? (
+        <div className="empty-state">
+          <div className="empty-state-inner">
+            <span className="empty-icon"><FileText size={20} strokeWidth={1.7} /></span>
+            <h3>Start with a blank page</h3>
+            <p>Jot down a thought, save a useful link, or keep a note for later. It will be here when you need it.</p>
+            <button onClick={handleCreateBlock} className="secondary-action" style={{ marginTop: 18 }}><Plus size={14} /> Create your first note</button>
+          </div>
+        </div>
+      ) : (
+      <div className="card-grid">
         {blocks.map((b) => (
           <div
             key={b._id}
             onClick={() => handleOpenBlock(b)}
-            className="p-6 bg-bg-card/40 border border-white/[0.03] rounded-2xl flex items-center justify-between group hover:bg-bg-card transition-all duration-300 min-h-[90px] cursor-pointer hover:border-accent-primary/20"
+            className="premium-card note-card group cursor-pointer"
           >
-            <div className="flex items-center gap-4 min-w-0">
-              <div className="w-11 h-11 rounded-xl bg-bg-base border border-white/5 flex items-center justify-center text-accent-primary shadow-inner">
-                <FileText className="w-5 h-5" />
-              </div>
-              <div className="min-w-0 space-y-1">
-                <p className="text-sm font-medium text-text-bright truncate">
-                  {b.title || "Untitled Block"}
-                </p>
-                <p className="text-[10px] font-mono text-text-muted truncate max-w-[240px]">
-                  {b.content || "Empty content payload"}
-                </p>
-              </div>
+            <div className="note-card-top">
+              <span className="note-type-icon"><FileText size={17} strokeWidth={1.7} /></span>
+              <button onClick={(e) => requestDelete(b._id, e)} aria-label={`Delete ${b.title || "Untitled note"}`} className="note-delete"><Trash2 size={14} /></button>
             </div>
-            <button
-              onClick={(e) => requestDelete(b._id, e)}
-              className="p-2 text-text-muted hover:text-red-400 rounded-lg transition-opacity md:opacity-0 group-hover:opacity-100 opacity-100 cursor-pointer shrink-0"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
+            <div className="note-card-copy">
+              <h2>{b.title || "Untitled note"}</h2>
+              <p>{b.content?.trim() || "A fresh page, ready when you are."}</p>
+            </div>
+            <div className="note-card-bottom"><span><Clock3 size={12} /> In your workspace</span><ArrowUpRight className="note-open" size={15} /></div>
           </div>
         ))}
       </div>
+      )}
 
       {activeBlock && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-4">
@@ -291,7 +291,7 @@ export default function TextWorkspace() {
                   onClick={() => setIsPreviewMode(!isPreviewMode)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[11px] font-mono transition-colors cursor-pointer ${
                     isPreviewMode
-                      ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-400"
+                      ? "bg-accent-primary/10 border-accent-primary/20 text-accent-primary"
                       : "bg-white/5 border-white/5 text-text-muted hover:text-white"
                   }`}
                 >

@@ -3,6 +3,7 @@
 
 # Physical Local File Storage Modules
 uploads/
+backend/data/
 
 # Core Dependencies Cache 
 node_modules/

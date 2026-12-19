@@ -1,28 +1,23 @@
 import React, { useState } from "react";
-import { Lock, Mail, User, ArrowRight } from "lucide-react";
+import { Lock, Mail, User, ArrowRight, ShieldCheck, Sparkles, Layers3 } from "lucide-react";
 import API from "../../api";
 
 const AuthLogo = () => (
-  <div className="relative w-12 h-12 flex items-center justify-center mx-auto mb-4 group">
-    <div className="absolute inset-0 bg-cyan-500/10 rounded-xl blur-[6px] group-hover:bg-cyan-500/20 transition-all duration-300" />
-
-    <div className="w-12 h-12 rounded-xl bg-[#1A1F26] border border-white/[0.08] flex items-center justify-center relative overflow-hidden shadow-2xl">
+    <div className="auth-brand-mark">
       <svg
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#22D3EE"
+        stroke="currentColor"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="w-5 h-5 relative z-10 drop-shadow-[0_0_6px_rgba(34,211,238,0.5)]"
+        className="w-5 h-5 relative z-10"
       >
         <path d="M12 5L3 9.5l9 4.5 9-4.5-9-4.5z" />
         <path d="M3 14.5l9 4.5 9-4.5" />
         <path d="M3 19.5l9 4.5 9-4.5" />
       </svg>
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4px_4px]" />
     </div>
-  </div>
 );
 
 export default function AuthGateway({ onAuthSuccess }) {
@@ -47,7 +42,10 @@ export default function AuthGateway({ onAuthSuccess }) {
       onAuthSuccess();
     } catch (err) {
       setError(
-        err.response?.data?.message || "Authentication sequence failed.",
+        err.response?.data?.message ||
+          (err.request
+            ? "Can’t reach the server. Start the backend and check its database connection."
+            : "Couldn’t complete sign-in. Please try again."),
       );
     } finally {
       setLoading(false);
@@ -55,93 +53,95 @@ export default function AuthGateway({ onAuthSuccess }) {
   };
 
   return (
-    <div className="min-h-screen w-screen bg-bg-base flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-bg-card border border-white/[0.03] rounded-3xl p-8 shadow-[0_8px_40px_rgba(0,0,0,0.3)] space-y-6">
-        <div className="text-center space-y-2">
-          <AuthLogo />
-          <h2 className="text-lg font-black tracking-[0.12em] text-text-bright uppercase bg-gradient-to-r from-text-bright via-text-bright to-white/60 bg-clip-text text-transparent">
-            {isLogin ? "Unlock MVault" : "Initialize Node"}
-          </h2>
-          <p className="text-xs text-text-muted">
-            Enter credentials to authenticate secure storage link.
-          </p>
-        </div>
+    <div className="auth-screen">
+      <div className="auth-layout">
+        <section className="auth-story">
+          <div className="auth-story-top"><AuthLogo /><span className="auth-brand-word">mvault<span>.</span></span></div>
+          <div className="auth-story-copy"><div className="page-eyebrow">Your personal cloud</div><h1>A little more room<br />to <em>think.</em></h1><p>A calm, private home for your notes, files, and everything you want to keep close.</p></div>
+          <div className="auth-feature-card"><div className="auth-feature-orbit orbit-one" /><div className="auth-feature-orbit orbit-two" /><div className="auth-feature-center"><Layers3 size={26} strokeWidth={1.4} /></div><div className="auth-floating-note"><span className="auth-note-glyph"><Sparkles size={12} /></span><div><i /><i /><i /></div></div><div className="auth-feature-caption"><span className="auth-caption-icon"><ShieldCheck size={14} /></span><span><strong>Made for your eyes only</strong><small>Your personal space stays private</small></span><span className="auth-caption-dot" /></div></div>
+          <div className="auth-story-footer">A softer place to keep what matters.</div>
+        </section>
+
+        <section className="auth-form-side">
+          <div className="auth-form-card">
+            <div className="auth-mobile-brand"><AuthLogo /><span>mvault<span>.</span></span></div>
+            <div className="auth-heading"><span className="auth-form-kicker">WELCOME {isLogin ? "BACK" : "ABOARD"}</span><h2>{isLogin ? "Your space awaits." : "Make it yours."}</h2><p>{isLogin ? "Sign in to pick up right where you left off." : "Create your personal, private workspace."}</p></div>
 
         {error && (
-          <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-xs text-center font-mono">
+            <div className="auth-error">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="auth-form">
           {!isLogin && (
-            <div className="relative">
-              <User className="w-4 h-4 absolute left-4 top-3.5 text-text-muted" />
+            <label className="auth-field"><span>Your name</span><div className="auth-input-wrap">
+              <User className="auth-input-icon" />
               <input
                 type="text"
-                placeholder="Full Name"
+                placeholder="Jane Smith"
                 required
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
                 }
-                className="w-full bg-bg-base border border-white/[0.04] focus:border-accent-primary/40 rounded-xl pl-11 pr-4 py-3.5 text-xs text-text-bright outline-none transition-all"
               />
-            </div>
+            </div></label>
           )}
 
-          <div className="relative">
-            <Mail className="w-4 h-4 absolute left-4 top-3.5 text-text-muted" />
+          <label className="auth-field"><span>Email address</span><div className="auth-input-wrap">
+            <Mail className="auth-input-icon" />
             <input
               type="email"
-              placeholder="System Email"
+              placeholder="you@example.com"
               required
               value={formData.email}
               onChange={(e) =>
                 setFormData({ ...formData, email: e.target.value })
               }
-              className="w-full bg-bg-base border border-white/[0.04] focus:border-accent-primary/40 rounded-xl pl-11 pr-4 py-3.5 text-xs text-text-bright outline-none transition-all"
             />
-          </div>
+          </div></label>
 
-          <div className="relative">
-            <Lock className="w-4 h-4 absolute left-4 top-3.5 text-text-muted" />
+          <label className="auth-field"><span>Password</span><div className="auth-input-wrap">
+            <Lock className="auth-input-icon" />
             <input
               type="password"
-              placeholder="Security Key"
+              placeholder="Enter your password"
               required
               value={formData.password}
               onChange={(e) =>
                 setFormData({ ...formData, password: e.target.value })
               }
-              className="w-full bg-bg-base border border-white/[0.04] focus:border-accent-primary/40 rounded-xl pl-11 pr-4 py-3.5 text-xs text-text-bright outline-none transition-all"
             />
-          </div>
+          </div></label>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-text-bright hover:bg-white text-bg-base font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xl disabled:opacity-50"
+            className="auth-submit"
           >
             {loading
-              ? "Processing Cryptographic Verification..."
+              ? "Signing you in…"
               : isLogin
-                ? "Access Storage Node"
-                : "Register Secure Space"}
-            <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                ? "Sign in to MVault"
+                : "Create your account"}
+            <ArrowRight className="w-4 h-4" />
           </button>
         </form>
 
-        <div className="text-center pt-2">
+        <div className="auth-switch">
           <button
             onClick={() => setIsLogin(!isLogin)}
-            className="text-[11px] text-text-muted hover:text-cyan-400 transition-colors font-medium cursor-pointer"
+            className="auth-switch-button"
           >
             {isLogin
-              ? "Need a pristine container? Create account"
-              : "Existing node? Decrypt workspace"}
+              ? "New to MVault? Create an account"
+              : "Already have an account? Sign in"}
           </button>
         </div>
+          <div className="auth-assurance"><ShieldCheck size={14} /><span>Your private workspace, always within reach.</span></div>
+          </div>
+        </section>
       </div>
     </div>
   );
