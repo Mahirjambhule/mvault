@@ -357,6 +357,11 @@ html[data-theme="blue"] .theme-option.selected { color: #eaf5f7; border-color: r
 html[data-theme="blue"] .theme-option > svg { color: #48cae4; }
 html[data-theme="blue"] ::selection { background: rgba(72,202,228,.28); }
 html[data-theme="blue"] button:focus-visible, html[data-theme="blue"] a:focus-visible, html[data-theme="blue"] input:focus-visible, html[data-theme="blue"] textarea:focus-visible { outline-color: #48cae4; }
+html[data-theme="blue"] .premium-card { border-color: rgba(221,241,246,.085); background: linear-gradient(150deg, rgba(27,41,47,.94), rgba(17,27,32,.96)); box-shadow: 0 10px 30px rgba(0,0,0,.16); }
+html[data-theme="blue"] .note-card-subtitle, html[data-theme="blue"] .file-card-copy p, html[data-theme="blue"] .file-kind { color: #91a8ad; }
+html[data-theme="blue"] .note-card-bottom { color: #81989d; border-top-color: rgba(221,241,246,.08); }
+html[data-theme="blue"] .note-open, html[data-theme="blue"] .note-delete { color: #8aa1a6; }
+html[data-theme="blue"] .theme-menu-title { color: #91a8ad; }
 html[data-theme="blue"] .avatar { color: #b5ebf3; border-color: rgba(72,202,228,.2); background: linear-gradient(145deg, #263a40, #1c2a30); }
 html[data-theme="blue"] .page-count strong { color: #b8e9f0; border-color: rgba(72,202,228,.14); background: rgba(72,202,228,.08); }
 html[data-theme="blue"] .file-art-photos, html[data-theme="blue"] .file-art-videos { color: #8bd7e4; border-color: rgba(72,202,228,.2); background: linear-gradient(150deg, rgba(72,202,228,.14), rgba(72,202,228,.04)); }
