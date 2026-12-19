@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LayoutGrid, FolderOpen, LogOut, ShieldCheck } from "lucide-react";
+import { LayoutGrid, FolderOpen, LogOut, Palette, Check } from "lucide-react";
 
 import TextWorkspace from "./components/workspace/TextWorkspace";
 import FilesSection from "./components/files/FilesSection";
@@ -9,6 +9,12 @@ import AuthGateway from "./components/auth/AuthGateway";
 const navItems = [
   { id: "workspace", label: "Workspace", detail: "Your notes", icon: LayoutGrid },
   { id: "files", label: "Vault", detail: "Your files", icon: FolderOpen },
+];
+
+const themeOptions = [
+  { id: "green", label: "Green", swatch: "#b9d99f" },
+  { id: "blue", label: "Blue", swatch: "#48cae4" },
+  { id: "white", label: "White", swatch: "#f4f6f2" },
 ];
 
 function BrandMark() {
@@ -29,6 +35,13 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     return params.get("tab") || "workspace";
   });
+  const [theme, setTheme] = useState(() => localStorage.getItem("mvault_theme") || "green");
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("mvault_theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     if (localStorage.getItem("mvault_token")) setIsAuthenticated(true);
@@ -92,7 +105,31 @@ export default function App() {
               );
             })}
           </nav>
-          <div className="topbar-right"><span className="secure-status"><ShieldCheck size={14} /><span>Private & secure</span><span className="status-dot" /></span><span className="topbar-divider" /><span className="avatar">M</span><span className="account-copy"><strong>My workspace</strong><small>Personal account</small></span><button className="lock-button" onClick={handleLogout} title="Lock workspace" aria-label="Lock workspace"><LogOut size={16} /></button></div>
+          <div className="topbar-right">
+            <div className="theme-switcher">
+              <button className="theme-trigger" onClick={() => setThemeMenuOpen((open) => !open)} aria-haspopup="true" aria-expanded={themeMenuOpen} aria-label="Choose appearance theme">
+                <Palette size={15} />
+                <span>Theme</span>
+                <span className={`theme-current-swatch theme-swatch-${theme}`} />
+              </button>
+              {themeMenuOpen && (
+                <div className="theme-menu" role="group" aria-label="Appearance themes">
+                  <span className="theme-menu-title">Choose a theme</span>
+                  {themeOptions.map((option) => (
+                    <button key={option.id} className={`theme-option ${theme === option.id ? "selected" : ""}`} onClick={() => { setTheme(option.id); setThemeMenuOpen(false); }} aria-pressed={theme === option.id}>
+                      <span className={`theme-option-swatch theme-swatch-${option.id}`} style={{ "--swatch-color": option.swatch }} />
+                      <span>{option.label}</span>
+                      {theme === option.id && <Check size={14} />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <span className="topbar-divider" />
+            <span className="avatar">M</span>
+            <span className="account-copy"><strong>My workspace</strong><small>Personal account</small></span>
+            <button className="lock-button" onClick={handleLogout} title="Lock workspace" aria-label="Lock workspace"><LogOut size={16} /></button>
+          </div>
         </header>
         <section className="content-area">
           <AnimatePresence mode="wait">
