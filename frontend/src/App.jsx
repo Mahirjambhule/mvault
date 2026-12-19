@@ -14,7 +14,6 @@ const navItems = [
 const themeOptions = [
   { id: "green", label: "Green", swatch: "#b9d99f" },
   { id: "blue", label: "Blue", swatch: "#48cae4" },
-  { id: "white", label: "White", swatch: "#f4f6f2" },
 ];
 
 function BrandMark() {
@@ -35,7 +34,7 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     return params.get("tab") || "workspace";
   });
-  const [theme, setTheme] = useState(() => localStorage.getItem("mvault_theme") || "green");
+  const [theme, setTheme] = useState(() => localStorage.getItem("mvault_theme") === "blue" ? "blue" : "green");
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
 
   useEffect(() => {
